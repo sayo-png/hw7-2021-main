@@ -18,3 +18,18 @@ window.addEventListener("load", function() {
 	video.volume = vol.value / 100;
  });
 
+ // Pause the video
+ document.querySelector("#pause").addEventListener("click", function(){
+	video.pause();
+ });
+
+document.querySelector("#slower").addEventListener("click", function(){
+	video.playbackRate *= 0.9;
+	console.log(video.playbackRate);
+});
+
+document.querySelector("#faster").addEventListener("click", function(){
+	video.playbackRate /= 0.9;
+	console.log(video.playbackRate);
+});
+
