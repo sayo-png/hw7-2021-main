@@ -1,5 +1,6 @@
 var video = document.querySelector("video"); // initialize video elemenet
- var vol = document.querySelector("#slider"); // initialize volumne from the slider
+var vol = document.querySelector("#slider"); // initialize volumne from the slider
+var muteButton = document.querySelector("#mute"); // initialze mute button
 
 window.addEventListener("load", function() {
 	console.log("Good job opening the window")
@@ -23,13 +24,36 @@ window.addEventListener("load", function() {
 	video.pause();
  });
 
+ // Slow the video down
 document.querySelector("#slower").addEventListener("click", function(){
 	video.playbackRate *= 0.9;
 	console.log(video.playbackRate);
 });
 
+// Speed up the video
 document.querySelector("#faster").addEventListener("click", function(){
 	video.playbackRate /= 0.9;
 	console.log(video.playbackRate);
 });
 
+// Skip ahead
+document.querySelector("#skip").addEventListener("click", function(){
+	video.currentTime += 10;
+	if (video.currentTime >= video.duration){
+		video.currentTime = 0;
+	}
+	console.log(video.currentTime);
+});
+
+// Mute and unmute 
+muteButton.addEventListener("click", function(){
+	if (video.muted){
+		// unmute
+		video.muted = false;
+		muteButton.textContent = "Mute";
+	} else {
+		video.muted = true;
+		muteButton.textContent = "Unmute";
+		
+	}
+});
