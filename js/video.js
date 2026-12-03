@@ -1,6 +1,10 @@
 var video = document.querySelector("video"); // initialize video elemenet
-var vol = document.querySelector("#slider"); // initialize volumne from the slider
+var volSlider = document.querySelector("#slider"); // initialize volumne from the slider
 var muteButton = document.querySelector("#mute"); // initialze mute button
+var vol = document.querySelector("#volume");
+var vit = document.querySelector("#vintage");
+var og = document.querySelector("#orig");
+
 
 window.addEventListener("load", function() {
 	console.log("Good job opening the window")
@@ -14,9 +18,10 @@ window.addEventListener("load", function() {
 	video.play();
  });
 
- // Update the volume information
+ // Update the volume information and volume slider
  document.querySelector("#slider").addEventListener("change", function(){
-	video.volume = vol.value / 100;
+	video.volume = volSlider.value / 100;
+	vol.textContent = video.volume * 100;
  });
 
  // Pause the video
@@ -57,3 +62,19 @@ muteButton.addEventListener("click", function(){
 		
 	}
 });
+
+// vintage
+vit.addEventListener("click", function(){
+	video.style.filter = 'grayscale(100%)';
+	video.style.border = '6px double grey'
+	video.style.borderRadius = '50px';
+});
+
+
+// original
+og.addEventListener("click", function(){
+	video.style.filter = 'none';
+	video.style.border = '2px solid black';
+	video.style.borderRadius = '0px';
+});
+
