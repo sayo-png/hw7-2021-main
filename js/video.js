@@ -72,9 +72,6 @@ vit.addEventListener("click", function(){
 
 // original
 og.addEventListener("click", function(){
-	video.style.filter = 'none';
-	video.style.border = '2px solid black';
-	video.style.borderRadius = '0px';
-	video.style.width = '90%';
+	video.classList.remove('oldSchool');
 });
 
