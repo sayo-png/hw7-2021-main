@@ -21,7 +21,7 @@ window.addEventListener("load", function() {
  // Update the volume information and volume slider
  document.querySelector("#slider").addEventListener("change", function(){
 	video.volume = volSlider.value / 100;
-	vol.textContent = video.volume * 100;
+	vol.textContent = video.volume * 100 + '%';
  });
 
  // Pause the video
@@ -65,9 +65,7 @@ muteButton.addEventListener("click", function(){
 
 // vintage
 vit.addEventListener("click", function(){
-	video.style.filter = 'grayscale(100%)';
-	video.style.border = '6px double grey'
-	video.style.borderRadius = '50px';
+	video.classList.add("oldschool");
 });
 
 
