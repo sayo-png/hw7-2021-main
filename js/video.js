@@ -16,6 +16,7 @@ window.addEventListener("load", function() {
  document.querySelector("#play").addEventListener("click", function() {
  	console.log("Play Video");
 	video.play();
+	vol.textContent = video.volume * 100 + '%';
  });
 
  // Update the volume information and volume slider
@@ -65,7 +66,7 @@ muteButton.addEventListener("click", function(){
 
 // vintage
 vit.addEventListener("click", function(){
-	video.classList.add("oldschool");
+	video.classList.add("oldSchool");
 });
 
 
@@ -74,5 +75,6 @@ og.addEventListener("click", function(){
 	video.style.filter = 'none';
 	video.style.border = '2px solid black';
 	video.style.borderRadius = '0px';
+	video.style.width = '90%';
 });
 
